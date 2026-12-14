@@ -4,11 +4,11 @@
 [![buildx Status](https://github.com/Neur0toxine/docker-node-alpine-git-gyp/workflows/buildx/badge.svg)](https://github.com/Neur0toxine/docker-node-alpine-git-gyp/actions?query=workflow%3Abuildx)
 [![Lint Dockerfiles](https://github.com/Neur0toxine/docker-node-alpine-git-gyp/workflows/Lint%20Dockerfiles/badge.svg)](https://github.com/Neur0toxine/docker-node-alpine-git-gyp/actions?query=workflow%3A%22Lint+Dockerfiles%22)
 
-A minimal Dockerfile based on Node.js 20 LTS (Iron), Node.js 22 LTS (Jod) or Nodejs 24 LTS (Krypton) & alpine with additional tools.
+Alpine-based Node.js LTS images with Git and build tools for node-gyp.
 
 ## What's included
 
-- Node.js 20 LTS (Iron), 22 LTS (Jod) or 24 LTS (Krypton)
+- Node.js 22 (Jod), 24 (Krypton) or 26 (Lithium)
 - npm
 - yarn
 - Bash
@@ -19,16 +19,15 @@ A minimal Dockerfile based on Node.js 20 LTS (Iron), Node.js 22 LTS (Jod) or Nod
 - make
 - pkgconfig
 
-### Available platforms
+### Tags and platforms
 
-These Dockerfiles leverage the new `buildx` functionality and offer the following platforms:
+| Tags | Linux architectures |
+| --- | --- |
+| `22`, `jod` | amd64, arm64, s390x, arm/v7, arm/v6 |
+| `24`, `krypton` | amd64, arm64, s390x |
+| `26`, `lithium`, `latest` | amd64, arm64 |
 
-- linux/amd64
-- linux/arm64
-- linux/arm/v7
-- linux/arm/v6
-- linux/ppc64le
-- linux/s390x
+`latest` now tracks Node.js 26. Use `22` for 32-bit ARM or `22` or `24` for s390x.
 
 ---
 
