@@ -13,25 +13,28 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [20, 22, 24]
+        node-version: [22, 24, 26]
 
     steps:
       - uses: actions/checkout@v5.0.1
 
-      - name: Build and test Docker image
+      - name: Build the Docker image
+        run: docker build --tag node-alpine-test "${{ matrix.node-version }}"
+      - name: Test the Docker image
         run: |
-          echo "Testing Node.js ${{ matrix.node-version }}"
-          
-          # Build and test the Docker image
-          IMAGE_PATH="${{ matrix.node-version }}"
-          VERSIONS=$(docker run -i $(docker build -q ${IMAGE_PATH}) /bin/sh -c "node --version && npm --version && bash --version && ssh -V && git --version && python3 -V && make -v && g++ -v && pkgconf --version")
-          echo "$VERSIONS"
-
-          # Check Node.js version
-          if ! echo "$VERSIONS" | grep -q "v${{ matrix.node-version }}"; then
-            echo "::error::Expected Node.js v${{ matrix.node-version }} but got different version"
-            exit 1
-          fi
+          docker run --rm -e EXPECTED_NODE="${{ matrix.node-version }}" node-alpine-test /bin/sh -ec '
+            node --version
+            node --version | grep -q "^v$EXPECTED_NODE[.]"
+            npm --version
+            yarn --version
+            bash --version
+            ssh -V
+            git --version
+            python3 -V
+            make -v
+            g++ -v
+            pkgconf --version
+          '
 
   auto-merge:
     runs-on: ubuntu-latest
