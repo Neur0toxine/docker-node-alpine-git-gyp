@@ -8,8 +8,10 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5.0.1
-      - run: brew install hadolint
-      - run: hadolint {22,24,26}/Dockerfile
+      - name: Lint Dockerfiles
+        run: |
+          docker run --rm -v "$PWD:/work:ro" -w /work \
+            hadolint/hadolint:v2.16.1 hadolint */Dockerfile
